@@ -111,13 +111,13 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                 <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-[#202E43] bg-gradient-to-b from-[#18253B] to-[#10192B]">
                   <img
                     src={about.heroImage}
-                    alt="Website Design Architecture Showcase"
+                    alt={`${SITE_CONFIG.designerName} — ${SITE_CONFIG.designerRole}`}
                     className="w-full h-auto object-cover object-top max-h-[520px]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#10192B] via-transparent to-transparent opacity-40 pointer-events-none" />
                 </div>
 
-                <div className="absolute top-4 right-4 sm:top-6 sm:right-6 text-right pointer-events-none bg-[#10192B]/80 backdrop-blur-md px-3.5 py-2 rounded-xl border border-[#202E43]">
+                <div className="absolute bottom-3 right-3 sm:bottom-5 sm:right-5 text-right pointer-events-none bg-[#10192B]/85 backdrop-blur-md px-3.5 py-2 rounded-xl border border-[#202E43] shadow-lg">
                   <div className="font-heading italic font-extrabold text-sm sm:text-base text-white">
                     {about.heroGreetingPrefix} Results
                   </div>

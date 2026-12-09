@@ -84,7 +84,7 @@ export const SITE_CONFIG = {
     'Today, I partner directly with founders, service businesses, and online stores to design and build bespoke websites on the platform that actually fits their goals—whether that is Wix Studio for flexible booking flows, Squarespace for refined brand storytelling, Shopify for high-converting product sales, or WordPress for scalable content and SEO.',
     'Every build is crafted mobile-first, speed-tested, and handed over cleanly so you can run your business with confidence from day one.',
   ],
-  ownerPhoto: '',
+  ownerPhoto: '/assets/aistudio/443ac159dcce6c7643714cda0ea75c0e_c593a1e6.png',
   navigation: {
     homeLabel: 'Home',
     servicesLabel: 'Services',
@@ -348,7 +348,7 @@ export const SITE_CONFIG = {
     heroGreetingPrefix: 'Focused on',
     heroRoleCallout: 'Wix · Squarespace · Shopify · WordPress',
     heroImage:
-      '/assets/aistudio/Portfolio_8_Logistics_website_by_VICTORIA_AKINPELU_Wix_9a3aa576.jpg',
+      '/assets/aistudio/Skool_Community_Growth_Dashboard_1f90cb40.png',
     storyEyebrow: 'My Story & Approach',
     storyHeading: 'Design Meets Real Business Strategy',
     storyImageBadgeRole: 'Website Designer & E-Commerce Specialist',
