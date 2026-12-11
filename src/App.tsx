@@ -9,8 +9,13 @@ import { HomePage } from './pages/HomePage';
 import { PortfolioPage } from './pages/PortfolioPage';
 import { ServicesPage } from './pages/ServicesPage';
 
-export default function App() {
+export const ROUTES = ['/', '/services', '/portfolio', '/about'] as const;
+
+export default function App({ initialPath }: { initialPath?: string } = {}) {
   const [currentPath, setCurrentPath] = useState<string>(() => {
+    if (initialPath) {
+      return initialPath;
+    }
     if (typeof window !== 'undefined' && window.location.pathname) {
       const path = window.location.pathname;
       if (['/services', '/portfolio', '/about'].includes(path)) {
