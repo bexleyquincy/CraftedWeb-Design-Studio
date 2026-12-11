@@ -1,0 +1,6 @@
+# All crawlers, including AI assistants (GPTBot, ClaudeBot, PerplexityBot,
+# Google-Extended, etc.), are welcome to read every page.
+User-agent: *
+Allow: /
+
+Sitemap: https://craftedweb-studio.netlify.app/sitemap.xml
