@@ -44,14 +44,22 @@ export interface PortfolioProject {
   liveDomainLabel: string;
 }
 
-export interface TestimonialItem {
+export interface DeliveryStandardItem {
   id: string;
-  name: string;
+  tag: string;
+  badge: string;
+  title: string;
+  description: string;
   initials: string;
-  role: string;
-  platform: PlatformType;
-  quote: string;
-  rating: number;
+  footerTitle: string;
+  footerSubtitle: string;
+}
+
+export interface AgencyPartnerCard {
+  id: string;
+  title: string;
+  badge: string;
+  description: string;
 }
 
 export interface FaqItem {
@@ -70,7 +78,7 @@ export const SITE_CONFIG = {
   brandName: 'CraftedWeb',
   brandSubtext: 'DESIGN STUDIO',
   designerName: 'Testimony Samuel',
-  designerRole: 'Website Designer & E-Commerce Specialist',
+  designerRole: 'Web Builder, E-Commerce Specialist & White-Label Agency Partner',
   tagline: 'Clean Design. High-Converting Websites.',
   contactEmail: 'testimonyysamuel@proton.me',
   whatsappNumber: '2349065484605',
@@ -78,11 +86,11 @@ export const SITE_CONFIG = {
   whatsappUrl:
     'https://wa.me/2349065484605?text=Hi%20Testimony%2C%20I%20would%20like%20to%20book%20a%20free%20website%20design%20call.',
   founderBio:
-    'I help businesses, creators, and e-commerce brands launch high-converting websites across Wix, Squarespace, Shopify, and WordPress.',
+    'I partner with businesses, founders, and creative agencies to build high-converting websites across Wix, Squarespace, Shopify, and WordPress.',
   founderStory: [
-    'My work started with a simple realization: too many great businesses lose customers before a conversation even begins because their website feels slow, cluttered, or untrustworthy.',
-    'Today, I partner directly with founders, service businesses, and online stores to design and build bespoke websites on the platform that actually fits their goals—whether that is Wix Studio for flexible booking flows, Squarespace for refined brand storytelling, Shopify for high-converting product sales, or WordPress for scalable content and SEO.',
-    'Every build is crafted mobile-first, speed-tested, and handed over cleanly so you can run your business with confidence from day one.',
+    'My work started with a simple realization: too many great businesses and creative concepts lose customers before a conversation even begins because their live website feels slow, cluttered, or poorly executed.',
+    'Today, I partner both directly with business owners and behind the scenes under NDA with branding, paid ads, and SEO agencies—turning Figma files or brand guidelines into fast, bespoke websites across Wix Studio, Squarespace, Shopify, and WordPress.',
+    'Every build is crafted mobile-first, speed-tested, and handed over cleanly so clients and agency teams can launch with confidence.',
   ],
   ownerPhoto: '/assets/aistudio/443ac159dcce6c7643714cda0ea75c0e_c593a1e6.png',
   navigation: {
@@ -101,27 +109,29 @@ export const SITE_CONFIG = {
   },
   footer: {
     description:
-      'Freelance Website Designer & E-Commerce Specialist building fast, responsive, conversion-ready websites.',
+      'Web Builder, E-Commerce Specialist & White-Label Agency Partner delivering fast, responsive, conversion-ready websites.',
     specialtyPrimary: 'Core Platforms: Wix · Squarespace · Shopify · WordPress',
-    specialtySecondary: 'Available for new client builds & redesigns worldwide',
+    specialtySecondary: 'Available for direct builds & white-label agency partnerships',
     copyrightText: 'CraftedWeb Studio. All rights reserved.',
-    foundedByText: 'Website Design & E-Commerce Studio',
+    foundedByText: 'Direct Business Builds & White-Label Agency Partner',
   },
   metrics: {
     projectsDelivered: '45+',
-    projectsLabel: 'Websites & Stores Launched',
+    projectsLabel: 'Websites & Stores Built',
     clientSatisfaction: '100%',
     satisfactionLabel: 'Mobile-Responsive Builds',
     platformsCount: '4 Core',
     platformsLabel: 'Wix, Squarespace, Shopify & WP',
   },
   homePage: {
-    heroEyebrow: 'Website Designer & E-Commerce Specialist',
+    heroEyebrow: 'Web Builder, E-Commerce Specialist & White-Label Agency Partner',
     heroHeadlineLine1: 'Websites Built to',
     heroHeadlineLine2: 'Engage &',
     heroHighlightWord: 'Convert.',
     heroSubtitle:
       'Custom websites and e-commerce stores crafted across Wix, Squarespace, Shopify, and WordPress—designed for speed, mobile clarity, and measurable growth.',
+    heroAvailabilityLine:
+      'Available for direct business builds & white-label agency partnerships (Figma-to-live, overflow builds & landing pages).',
     heroPrimaryCta: 'View My Work',
     heroSecondaryCta: 'Book a Free Call',
     heroImage:
@@ -149,7 +159,7 @@ export const SITE_CONFIG = {
     portfolioHeading: 'Recent Website Designs',
     portfolioHighlight: 'in Action',
     portfolioSubtitle:
-      'Browse real client websites and e-commerce storefronts built on WordPress, Wix, Squarespace, and Shopify.',
+      'Explore UI & build case studies and concept storefronts crafted across WordPress, Wix, Squarespace, and Shopify.',
     portfolioCtaText: 'View Full Portfolio',
     whyEyebrow: 'Why Work With Me',
     whyHeading: 'Strategy-First Design That Pays for Itself',
@@ -183,19 +193,47 @@ export const SITE_CONFIG = {
         description: 'Handover walkthroughs and ongoing support when you need updates.',
       },
     ],
-    testimonialsEyebrow: 'Client Feedback',
-    testimonialsHeading: 'Real Results.',
-    testimonialsHighlight: 'Happy Clients.',
+    agencyEyebrow: 'For Agencies & Creative Studios',
+    agencyHeading: 'White-Label Partner for Agencies & Studios',
+    agencySubtitle:
+      'Need a reliable, behind-the-scenes builder who works under your brand name and NDA? I help Paid Ads, Branding, and SEO agencies clear their build queue fast.',
+    agencyCtaText: 'Request My Agency Rate Card',
+    agencyCards: [
+      {
+        id: 'agency-ppc',
+        title: 'Paid Ads (PPC & Meta) Agencies',
+        badge: '48–72 Hr Turnaround',
+        description:
+          '48–72 hour turnarounds on high-converting Shopify, WordPress, and Wix Studio landing pages engineered to maximize ROAS.',
+      },
+      {
+        id: 'agency-branding',
+        title: 'Branding & Design Studios',
+        badge: 'Figma-to-Live',
+        description:
+          'You keep creative control and client ownership—hand over your Figma files or brand guidelines, and I deliver a pixel-perfect live site.',
+      },
+      {
+        id: 'agency-seo',
+        title: 'SEO & Marketing Agencies',
+        badge: 'Speed & Structure',
+        description:
+          'On-demand technical execution for Core Web Vitals speed fixes, site restructures, and scalable content templates.',
+      },
+    ] as AgencyPartnerCard[],
+    testimonialsEyebrow: 'Workflow & Delivery',
+    testimonialsHeading: 'Build Standards &',
+    testimonialsHighlight: 'Client Feedback',
     testimonialsSubtitle:
-      'Feedback from business owners and brand founders who launched with CraftedWeb Studio.',
+      'What direct clients and partner agencies can rely on from kick-off to launch—fast communication, Figma-accurate builds, and clean technical handoff.',
     faqEyebrow: 'Common Questions',
     faqHeading: 'Frequently Asked Questions',
     faqSubtitle:
-      'Clear answers on timelines, choosing the right platform, mobile responsiveness, and post-launch support.',
-    ctaBadge: 'Accepting New Projects',
+      'Clear answers on timelines, white-label agency partnerships, choosing the right platform, mobile responsiveness, and post-launch support.',
+    ctaBadge: 'Accepting Direct & Agency Projects',
     ctaHeading: 'Ready to Launch a Website That Converts?',
     ctaSubtitle:
-      'Tell me about your business and goals—let us choose the right platform and build a site your customers trust.',
+      'Tell me about your direct business build or agency overflow queue—let us choose the right platform and ship a site built to convert.',
     ctaButtonText: 'Book a Free Call',
   },
   servicesPage: {
@@ -296,21 +334,21 @@ export const SITE_CONFIG = {
     ctaButtonText: 'Book a Free Call',
   },
   portfolioPage: {
-    heroEyebrow: 'Selected Client Work',
+    heroEyebrow: 'Selected Work & Case Studies',
     heroHeadlineLine1: 'Designed for Trust.',
     heroHighlightWord: 'Built to Convert.',
     heroSubtitle:
-      'Explore multi-screen project showcases and full-page desktop designs across Shopify, WordPress, Wix, and Squarespace.',
+      'Explore multi-screen UI & build case studies and concept storefronts across Shopify, WordPress, Wix, and Squarespace.',
     heroPrimaryCta: 'Book a Free Call',
     heroSecondaryCta: 'Browse Projects',
     heroImage:
       '/assets/aistudio/Portfolio_3_Travel_and_Torism_lifestyle_from_VICTORIA_AKINPELU_Wordpress_3de9ea48.jpg',
-    heroBadge1: '8 Complete Client Builds',
+    heroBadge1: '8 UI & Build Case Studies',
     heroBadge2: '16 Detailed Visual Captures',
     showcasesEyebrow: 'Multi-Screen Presentations',
-    showcasesHeading: 'Featured Client Showcases',
+    showcasesHeading: 'Featured UI & Build Case Studies',
     showcasesSubtitle:
-      'Complete multi-page architectures spanning beauty e-commerce, automotive, travel, architecture, gifts, lighting, apparel, and logistics.',
+      'Concept storefronts and multi-page architectures spanning beauty e-commerce, automotive, travel, architecture, gifts, lighting, apparel, and logistics.',
     fullPagesEyebrow: 'Full-Page Inspections',
     fullPagesHeading: 'Complete Desktop Page Designs',
     fullPagesSubtitle:
@@ -423,10 +461,10 @@ export const SERVICES: ServiceItem[] = [
       'Modern custom business websites with Wix Bookings, responsive breakpoints, and smooth interactive redesigns.',
     iconName: 'Layout',
     deliverables: [
+      'Pixel-perfect builds from your Figma files or brand guidelines',
       'Custom Wix Studio responsive layouts',
       'Wix Bookings & appointment calendars',
       'Lead capture & quote request flows',
-      'Full redesigns & speed optimization',
     ],
     cta: { label: 'Inquire About Wix', actionType: 'contact_popup', target: '' },
   },
@@ -439,10 +477,10 @@ export const SERVICES: ServiceItem[] = [
       'Clean, high-converting brand, portfolio, and service websites crafted on Squarespace 7.1 Fluid Engine.',
     iconName: 'Sparkles',
     deliverables: [
+      'Custom Fluid Engine builds from Figma or studio brand kits',
       'Bespoke Fluid Engine page styling',
       'Portfolio & case study showcases',
       'Acuity Scheduling & service menus',
-      'Mobile spacing & typography polish',
     ],
     cta: { label: 'Inquire About Squarespace', actionType: 'contact_popup', target: '' },
   },
@@ -455,10 +493,10 @@ export const SERVICES: ServiceItem[] = [
       'High-converting online stores with strategic merchandising, clean product setup, and payment & checkout optimization.',
     iconName: 'ShoppingBag',
     deliverables: [
+      'High-converting landing pages & custom storefront builds from Figma',
       'Storefront theme setup & customization',
       'Product catalog, collections & variants',
-      'Payment, shipping & tax configuration',
-      'Cart drawer upsells & checkout trust UX',
+      'Payment, shipping & cart drawer upsell UX',
     ],
     cta: { label: 'Inquire About Shopify', actionType: 'contact_popup', target: '' },
   },
@@ -471,7 +509,7 @@ export const SERVICES: ServiceItem[] = [
       'Custom Elementor and block-based business websites engineered for speed, searchability, and scalable blogs.',
     iconName: 'Globe',
     deliverables: [
-      'Custom Elementor & Gutenberg layouts',
+      'Figma-to-Elementor/Gutenberg builds with clean, scalable structure',
       'Searchable listings & dynamic content',
       'Core Web Vitals caching & speed setup',
       'Clean on-page SEO & security hardening',
@@ -512,19 +550,19 @@ export const SHOWCASE_PROJECTS: PortfolioProject[] = [
     id: 'glowora-beauty',
     title: 'Glowora — Beauty & Skincare Store',
     platform: 'Shopify',
-    category: 'E-Commerce Storefront',
+    category: 'Shopify · Concept Storefront',
     viewType: 'showcase',
     description:
-      'Designed a high-converting beauty and skincare storefront with clear category navigation, social proof badges, and streamlined mobile checkout.',
+      'Concept beauty and skincare storefront engineered for high-intent product discovery, clear category navigation, and streamlined mobile checkout.',
     imageUrl:
       '/assets/aistudio/Portfolio_1_Make_up_website_from_VICTORIA_AKINPELU_Wordpress_5c8b3b7c.jpg',
     companionImageUrl:
       '/assets/aistudio/Portfolio_1b_Make_up_website_from_VICTORIA_AKINPELU_Wordpress_8d8a9f0d.png',
     companionLabel: 'Full Storefront View',
-    highlight: 'Beauty E-Commerce',
-    services: 'Shopify Store Setup, Product Merchandising, Category UX, Payment Badges',
+    highlight: 'Beauty Concept',
+    services: 'Shopify Store Architecture, Product Merchandising, Category UX, Trust Badges',
     overview:
-      'Built a warm, trustworthy beauty marketplace featuring curated hero promotions, visual category tiles, quick-add best sellers, and verified buyer reviews.',
+      'Concept beauty marketplace demonstrating curated hero promotions, visual category tiles, quick-add best sellers, and social proof layout structure.',
     details:
       'Structured product discovery around routine concerns and top-rated essentials to reduce friction from landing page to checkout.',
     liveDomainLabel: 'glowora-beauty.store',
@@ -533,40 +571,40 @@ export const SHOWCASE_PROJECTS: PortfolioProject[] = [
     id: 'autodrive-motors',
     title: 'AutoDrive — Automotive Dealership',
     platform: 'WordPress',
-    category: 'Inventory & Lead Gen',
+    category: 'WordPress · UI & Build Case Study',
     viewType: 'showcase',
     description:
-      'Created a multi-page dealership platform with instant make/body/price inventory filtering, service scheduling, and trust metrics that drive test-drive leads.',
+      'UI & build case study for a multi-page dealership portal featuring instant make/body/price inventory filtering and test-drive lead capture.',
     imageUrl:
       '/assets/aistudio/Portfolio_2_car_website_by_VICTORIA_AKINPELU_Wordpress_fe329843.jpg',
     companionImageUrl:
       '/assets/aistudio/Portfolio_2b_car_website_by_VICTORIA_AKINPELU_Wordpress_59218f3f.jpg',
     companionLabel: 'Full Homepage View',
-    highlight: 'Searchable Inventory',
+    highlight: 'Inventory Case Study',
     services: 'WordPress Custom Build, Vehicle Filter Bar, Service Pages, Lead Forms',
     overview:
-      'Unified Home, Inventory, Services, Finance, and About pages into a crisp blue-and-navy automotive experience built for rapid vehicle lookup.',
+      'Unified Home, Inventory, Services, Finance, and About templates into a crisp blue-and-navy automotive case study built for rapid vehicle lookup.',
     details:
-      'Added multi-criteria search directly below the hero fold alongside verified dealership stats (10,000+ vehicles sold, 5-star customer rating).',
+      'Demonstrates multi-criteria search directly below the hero fold alongside clear dealership trust blocks and finance calls to action.',
     liveDomainLabel: 'autodrive-motors.com',
   },
   {
     id: 'wanderlust-travel',
     title: 'Wanderlust — Travel & Tourism Portal',
     platform: 'WordPress',
-    category: 'Travel & Bookings',
+    category: 'WordPress · UI & Build Case Study',
     viewType: 'showcase',
     description:
-      'Built an inspiring travel and tour booking website featuring destination cards, itinerary search bars, and package comparison pages.',
+      'Travel and tour booking case study featuring destination cards, itinerary search bars, and conversion-focused package comparison pages.',
     imageUrl:
       '/assets/aistudio/Portfolio_3_Travel_and_Torism_lifestyle_from_VICTORIA_AKINPELU_Wordpress_3de9ea48.jpg',
     companionImageUrl:
       '/assets/aistudio/Portfolio_3b_Travel_and_Torism_lifestyle_from_VICTORIA_AKINPELU_Wordpress_42a7476e.jpg',
     companionLabel: 'Full Travel Page View',
-    highlight: 'Trip Discovery UX',
+    highlight: 'Booking UX Study',
     services: 'WordPress Design, Package Filtering, Itinerary Detail Pages, Inquiry Funnel',
     overview:
-      'Transformed complex multi-country tour offerings into an approachable, high-clarity travel site with date/guest trip search and clear per-person pricing.',
+      'Case study turning multi-country tour offerings into an approachable, high-clarity travel experience with date/guest trip search and clear pricing.',
     details:
       'Dedicated destination spotlight layouts (Bali, Maldives, Santorini, Dubai) combine visual highlights, inclusions, and instant booking CTAs.',
     liveDomainLabel: 'wanderlust-escapes.com',
@@ -575,103 +613,103 @@ export const SHOWCASE_PROJECTS: PortfolioProject[] = [
     id: 'architex-studio',
     title: 'Architex — Architecture & Design Firm',
     platform: 'WordPress',
-    category: 'Corporate Portfolio',
+    category: 'WordPress · UI & Build Case Study',
     viewType: 'showcase',
     description:
-      'Designed an editorial architecture website showcasing residential and commercial projects, a 4-step studio process, and high-intent quote requests.',
+      'Editorial architecture UI & build case study showcasing residential and commercial projects, a 4-step studio workflow, and quote requests.',
     imageUrl:
       '/assets/aistudio/Portfolio_4_Buidling_Architeture_from_VICTORIA_AKINPELU_Wordpress_6a17414f.jpg',
     companionImageUrl:
       '/assets/aistudio/Portfolio_4b_Buidling_Architeture_from_VICTORIA_AKINPELU_Wordpress_c8f7729b.jpg',
     companionLabel: 'Desktop Hero & Grid',
-    highlight: 'Architectural Showcase',
+    highlight: 'Portfolio Case Study',
     services: 'WordPress & Elementor, Filterable Project Grid, Consultation Funnel',
     overview:
-      'Paired bold architectural photography with clean white space, project category filters (Residential, Commercial, Interior, Urban), and studio credibility metrics.',
+      'Paired bold architectural photography with clean white space, project category filters (Residential, Commercial, Interior, Urban), and studio metrics.',
     details:
-      'Positioned the 4-stage firm workflow and client testimonials cleanly above the fold-out quote CTA to attract higher-value retainers.',
+      'Positioned the 4-stage firm workflow and consultation intake cleanly to qualify high-value architectural retainers.',
     liveDomainLabel: 'architex-studio.com',
   },
   {
     id: 'ember-vellum',
     title: 'Ember & Vellum — Luxury Gifts & Candles',
     platform: 'Wix',
-    category: 'Editorial E-Commerce',
+    category: 'Wix · Concept E-Commerce',
     viewType: 'showcase',
     description:
-      'Crafted an editorial gifting store featuring an interactive mood-based gift finder, bespoke monogram personalization, and curated bundle pricing.',
+      'Concept editorial gifting storefront featuring an interactive mood-based gift finder, bespoke monogram personalization, and curated bundles.',
     imageUrl:
       '/assets/aistudio/Portfolio_5_Deep_gift_for_guy_and_girl_like_candle_by_KAZEEM_LABAIKA._A_Wix_5fa34b57.jpg',
     companionImageUrl:
       '/assets/aistudio/Portfolio_5b_Deep_gift_for_guy_and_girl_like_candle_by_KAZEEM_LABAIKA._A_Wix__1__3c2e9758.png',
     companionLabel: 'Full Editorial Store',
-    highlight: 'Interactive Gift Finder',
+    highlight: 'Concept E-Commerce',
     services: 'Wix Studio Design, Bespoke Personalization Form, Bundle Merchandising',
     overview:
-      'Elevated luxury candle and heirloom gift shopping through magazine-grade serif typography, tactile product photography, and recipient-mood filtering.',
+      'Concept gifting storefront combining magazine-grade serif typography, tactile product presentation, and recipient-mood filtering.',
     details:
-      'Included an inline handwritten note & monogram builder plus a "Complete the Moment" 3-item bundle block to lift average order value.',
+      'Includes an inline handwritten note & monogram builder plus a "Complete the Moment" 3-item bundle block designed to lift AOV.',
     liveDomainLabel: 'emberandvellum.co',
   },
   {
     id: 'beyonders-lighting',
     title: 'Beyonders — Bespoke Home Illumination',
     platform: 'Squarespace',
-    category: 'Luxury Home Services',
+    category: 'Squarespace · UI & Build Case Study',
     viewType: 'showcase',
     description:
-      'Built an atmospheric dark-mode Squarespace site highlighting architectural lighting transformations, zip-code concierge checks, and consultation bookings.',
+      'Atmospheric dark-mode Squarespace case study highlighting architectural lighting transformations, zip-code concierge checks, and bookings.',
     imageUrl:
       '/assets/aistudio/Portfolio_6_Home_Beautification_with_light_by_KAZEEM_LABAIKA._A_Squarespace_36677a4b.jpg',
     companionImageUrl:
       '/assets/aistudio/Portfolio_6b_Home_Beautification_with_light_by_KAZEEM_LABAIKA._A_Squarespace__1__5cc5b33d.png',
     companionLabel: 'Full Vertical Experience',
-    highlight: 'Luxury Brand Aesthetic',
+    highlight: 'Squarespace Case Study',
     services: 'Squarespace 7.1 Custom Design, Consultation Form, Residential & Commercial Galleries',
     overview:
-      'Replaced generic contractor styling with a refined twilight palette, gold accent typography, and dedicated residential vs. commercial showcases.',
+      'Case study replacing generic contractor styling with a refined twilight palette, gold accent typography, and residential vs. commercial galleries.',
     details:
-      'Structured the service promise ("Four steps. Zero ladders.") and safety credentials to convert high-end estate owners on the first visit.',
+      'Structured the service promise ("Four steps. Zero ladders.") and safety credentials to convert high-ticket homeowners on the first visit.',
     liveDomainLabel: 'beyonderslight.com',
   },
   {
     id: 'nocturne-apparel',
     title: 'Nocturne — Custom Costumes & Apparel',
     platform: 'Wix',
-    category: 'Themed Apparel Drop',
+    category: 'Wix · Concept E-Commerce',
     viewType: 'showcase',
     description:
-      'Designed an immersive limited-edition costume storefront with archetype filtering, interactive bundle hotspots, and urgency countdown metrics.',
+      'Concept limited-edition costume storefront with archetype filtering, interactive bundle hotspots, and seasonal drop urgency metrics.',
     imageUrl:
       '/assets/aistudio/Portfolio_7_Halloween_custom_website_by_KAZEEM_LABAIKA._A_Wix_075cf93d.jpg',
     companionImageUrl:
       '/assets/aistudio/Portfolio_7b_Halloween_custom_website_by_KAZEEM_LABAIKA._A_Wix__1__7d4490be.jpg',
     companionLabel: 'Full Storefront Scroll',
-    highlight: 'Drop-Style Merchandising',
+    highlight: 'Drop Store Concept',
     services: 'Wix Studio Storefront, Lookbook Gallery, Interactive Bundle Builder',
     overview:
       'Combined moody editorial photography with structured product grids ("The Macabre", "The Mythical", "The Icon", "The Ethereal") for high-impact browsing.',
     details:
-      'Added interactive lookbook hotspots and guaranteed delivery-deadline trust blocks to maximize seasonal conversion speed.',
+      'Features interactive lookbook hotspots and guaranteed delivery-deadline trust blocks engineered for seasonal drop conversion speed.',
     liveDomainLabel: 'nocturnevault.shop',
   },
   {
     id: 'velocity-logistics',
     title: 'Velocity Logistics — Global Freight Portal',
     platform: 'Wix',
-    category: 'B2B Corporate & Tracking',
+    category: 'Wix · UI & Build Case Study',
     viewType: 'showcase',
     description:
-      'Built a corporate freight and supply-chain website featuring inline quote request forms, shipment tracking lookup, and industry capability grids.',
+      'B2B freight and supply-chain UI & build case study featuring inline quote request forms, shipment tracking lookup, and capability grids.',
     imageUrl:
       '/assets/aistudio/Portfolio_8_Logistics_website_by_VICTORIA_AKINPELU_Wix_9a3aa576.jpg',
     companionImageUrl:
       '/assets/aistudio/Portfolio_8b_Logistics_website_by_VICTORIA_AKINPELU_Wix_32d12888.jpg',
     companionLabel: 'Full Corporate Site',
-    highlight: 'B2B Quote Funnel',
+    highlight: 'B2B Case Study',
     services: 'Wix Corporate Build, Multi-Field Quote Form, Shipment Tracking UI',
     overview:
-      'Balanced enterprise credibility (25+ years experience, 99% on-time delivery) with fast, friction-free quote capture right inside the hero and service pages.',
+      'Balanced enterprise credibility with fast, friction-free quote capture positioned directly inside the hero and service pages.',
     details:
       'Organized air, sea, and road freight capabilities alongside industry verticals so logistics buyers find relevant answers immediately.',
     liveDomainLabel: 'velocitylogistics.io',
@@ -683,16 +721,16 @@ export const FULLPAGE_PROJECTS: PortfolioProject[] = [
     id: 'glowora-fullpage',
     title: 'Glowora — Full Storefront Layout',
     platform: 'Shopify',
-    category: 'Full-Page Storefront',
+    category: 'Shopify · Concept Storefront',
     viewType: 'fullpage',
     description:
-      'Complete vertical beauty e-commerce page featuring hero promo banner, 7-category icon strip, best-seller grid, and multi-payment footer.',
+      'Complete vertical beauty concept storefront featuring hero promo banner, 7-category icon strip, best-seller grid, and multi-payment footer.',
     imageUrl:
       '/assets/aistudio/Portfolio_1b_Make_up_website_from_VICTORIA_AKINPELU_Wordpress_8d8a9f0d.png',
     companionImageUrl:
       '/assets/aistudio/Portfolio_1_Make_up_website_from_VICTORIA_AKINPELU_Wordpress_5c8b3b7c.jpg',
     companionLabel: '4-Panel Showcase',
-    highlight: 'High-Conversion Store',
+    highlight: 'Concept Storefront',
     services: 'Shopify Merchandising, Product Cards, Review Social Proof, Checkout Trust',
     overview:
       'Full desktop storefront hierarchy designed to take shoppers smoothly from seasonal promotion to one-click cart additions.',
@@ -704,16 +742,16 @@ export const FULLPAGE_PROJECTS: PortfolioProject[] = [
     id: 'autodrive-fullpage',
     title: 'AutoDrive — Dealership Desktop View',
     platform: 'WordPress',
-    category: 'Full-Page Lead Gen',
+    category: 'WordPress · UI & Build Case Study',
     viewType: 'fullpage',
     description:
-      'High-impact automotive homepage uniting dramatic vehicle hero imagery, multi-dropdown inventory search, and dealership trust badges.',
+      'Automotive UI & build case study uniting dramatic vehicle hero imagery, multi-dropdown inventory search, and dealership trust cards.',
     imageUrl:
       '/assets/aistudio/Portfolio_2b_car_website_by_VICTORIA_AKINPELU_Wordpress_59218f3f.jpg',
     companionImageUrl:
       '/assets/aistudio/Portfolio_2_car_website_by_VICTORIA_AKINPELU_Wordpress_fe329843.jpg',
     companionLabel: '5-Screen Showcase',
-    highlight: 'Inventory Search UI',
+    highlight: 'UI & Build Study',
     services: 'WordPress Homepage, Custom Search Filters, Trust Metrics, Financing CTA',
     overview:
       'Focused single-scroll layout engineered to capture buyers quickly with keyword, make, body type, and max-price filters.',
@@ -725,61 +763,61 @@ export const FULLPAGE_PROJECTS: PortfolioProject[] = [
     id: 'wanderlust-fullpage',
     title: 'Wanderlust — Full Travel Booking Flow',
     platform: 'WordPress',
-    category: 'Full-Page Travel Site',
+    category: 'WordPress · UI & Build Case Study',
     viewType: 'fullpage',
     description:
-      'Complete travel homepage with check-in/check-out trip finder, destination photo tiles, featured package cards, and newsletter capture.',
+      'Complete travel UI & build case study with check-in/check-out trip finder, destination photo tiles, featured package cards, and opt-in.',
     imageUrl:
       '/assets/aistudio/Portfolio_3b_Travel_and_Torism_lifestyle_from_VICTORIA_AKINPELU_Wordpress_42a7476e.jpg',
     companionImageUrl:
       '/assets/aistudio/Portfolio_3_Travel_and_Torism_lifestyle_from_VICTORIA_AKINPELU_Wordpress_3de9ea48.jpg',
     companionLabel: '5-Screen Showcase',
-    highlight: 'Package Conversion',
+    highlight: 'Booking Flow Study',
     services: 'WordPress Travel Design, Booking Search Bar, Destination Grid',
     overview:
       'Designed around effortless vacation planning with prominent dates/traveler controls and transparent starting package rates.',
     details:
-      'Blends aspirational photography with clear value pillars (200+ destinations, 24/7 support, safe booking).',
+      'Blends aspirational photography with clear value pillars and fast itinerary discovery.',
     liveDomainLabel: 'wanderlust-escapes.com/home',
   },
   {
     id: 'architex-fullpage',
     title: 'Architex — Studio Hero & Project Grid',
     platform: 'WordPress',
-    category: 'Full-Page Corporate',
+    category: 'WordPress · UI & Build Case Study',
     viewType: 'fullpage',
     description:
-      'Crisp modern architecture homepage combining full-bleed building visuals, service search bar, studio stats, and featured residences.',
+      'Modern architecture case study combining full-bleed building visuals, service search bar, studio stats, and featured residences.',
     imageUrl:
       '/assets/aistudio/Portfolio_4b_Buidling_Architeture_from_VICTORIA_AKINPELU_Wordpress_c8f7729b.jpg',
     companionImageUrl:
       '/assets/aistudio/Portfolio_4_Buidling_Architeture_from_VICTORIA_AKINPELU_Wordpress_6a17414f.jpg',
     companionLabel: '5-Screen Showcase',
-    highlight: 'Editorial Precision',
+    highlight: 'Editorial Case Study',
     services: 'WordPress & Elementor Pro, Portfolio Cards, Service Pillars',
     overview:
       'Balanced architectural presentation pairing warm orange accents with generous whitespace and clear 4-column featured residences.',
     details:
-      'Delivers immediate credibility with 250+ completed projects, 120+ happy clients, and 15+ industry awards.',
+      'Demonstrates structured portfolio credibility blocks alongside clean residential inquiry navigation.',
     liveDomainLabel: 'architex-studio.com/home',
   },
   {
     id: 'ember-vellum-fullpage',
     title: 'Ember & Vellum — Full Editorial Scroll',
     platform: 'Wix',
-    category: 'Full-Page Storefront',
+    category: 'Wix · Concept E-Commerce',
     viewType: 'fullpage',
     description:
-      'Long-form luxury candle and heirloom gift experience with interactive mood selector, bento catalog grid, personalization form, and FAQ.',
+      'Long-form concept luxury candle and gift storefront with interactive mood selector, bento catalog grid, personalization form, and FAQ.',
     imageUrl:
       '/assets/aistudio/Portfolio_5b_Deep_gift_for_guy_and_girl_like_candle_by_KAZEEM_LABAIKA._A_Wix__1__3c2e9758.png',
     companionImageUrl:
       '/assets/aistudio/Portfolio_5_Deep_gift_for_guy_and_girl_like_candle_by_KAZEEM_LABAIKA._A_Wix_5fa34b57.jpg',
     companionLabel: '4-Panel Showcase',
-    highlight: 'Bespoke Gifting UX',
+    highlight: 'Concept Storefront',
     services: 'Wix Studio Editorial Build, Custom Bento Grid, Monogram Builder',
     overview:
-      'Full storytelling scroll guiding shoppers from mood discovery to curated gift unboxing details and customer letters.',
+      'Full storytelling scroll guiding shoppers from mood discovery to curated gift unboxing details.',
     details:
       'Every section alternates light linen and charcoal surfaces to sustain visual engagement across the entire shopping journey.',
     liveDomainLabel: 'emberandvellum.co/archive',
@@ -788,99 +826,102 @@ export const FULLPAGE_PROJECTS: PortfolioProject[] = [
     id: 'beyonders-fullpage',
     title: 'Beyonders — Full Luxury Scroll',
     platform: 'Squarespace',
-    category: 'Full-Page Service Site',
+    category: 'Squarespace · UI & Build Case Study',
     viewType: 'fullpage',
     description:
-      'Complete luxury illumination site featuring night-architecture hero, 4-estate gallery, white-glove process, reviews, and inquiry form.',
+      'Complete luxury illumination case study featuring night-architecture hero, 4-estate gallery, white-glove process, and inquiry form.',
     imageUrl:
       '/assets/aistudio/Portfolio_6b_Home_Beautification_with_light_by_KAZEEM_LABAIKA._A_Squarespace__1__5cc5b33d.png',
     companionImageUrl:
       '/assets/aistudio/Portfolio_6_Home_Beautification_with_light_by_KAZEEM_LABAIKA._A_Squarespace_36677a4b.jpg',
     companionLabel: '3-Panel Showcase',
-    highlight: 'Squarespace Custom UI',
+    highlight: 'Squarespace Study',
     services: 'Squarespace 7.1, Bespoke Dark Theme, Consultation Intake',
     overview:
-      'Full vertical presentation demonstrating how Squarespace can deliver bespoke, high-end architectural branding.',
+      'Full vertical presentation demonstrating how Squarespace Fluid Engine can deliver bespoke, high-end architectural branding.',
     details:
-      'Integrates safety credentials, commercial/residential highlights, client testimonials, and a frictionless consultation form.',
+      'Integrates safety credentials, commercial/residential highlights, and a frictionless consultation form.',
     liveDomainLabel: 'beyonderslight.com/home',
   },
   {
     id: 'nocturne-fullpage',
     title: 'Nocturne — Full Lookbook & Drop Store',
     platform: 'Wix',
-    category: 'Full-Page Apparel Store',
+    category: 'Wix · Concept E-Commerce',
     viewType: 'fullpage',
     description:
-      'Full dark-mode apparel drop site with archetype cards, hotspot bundle builder, limited-edition countdown, and style filter.',
+      'Concept dark-mode apparel drop site with archetype cards, hotspot bundle builder, limited-edition countdown, and style filter.',
     imageUrl:
       '/assets/aistudio/Portfolio_7b_Halloween_custom_website_by_KAZEEM_LABAIKA._A_Wix__1__7d4490be.jpg',
     companionImageUrl:
       '/assets/aistudio/Portfolio_7_Halloween_custom_website_by_KAZEEM_LABAIKA._A_Wix_075cf93d.jpg',
     companionLabel: '3-Panel Showcase',
-    highlight: 'Interactive Lookbook',
+    highlight: 'Concept Drop Store',
     services: 'Wix Studio E-Commerce, Bundle Configurator, Lookbook Grid',
     overview:
       'Full vertical page structured to build anticipation and guide shoppers seamlessly into high-margin costume sets.',
     details:
-      'Includes customer gallery social proof, clear dispatch deadlines, and drop-notification signup.',
+      'Includes customer gallery layout blocks, clear dispatch deadlines, and drop-notification signup.',
     liveDomainLabel: 'nocturnevault.shop/collection',
   },
   {
     id: 'velocity-fullpage',
     title: 'Velocity Logistics — Full Corporate Page',
     platform: 'Wix',
-    category: 'Full-Page B2B Site',
+    category: 'Wix · UI & Build Case Study',
     viewType: 'fullpage',
     description:
-      'Comprehensive logistics homepage featuring 6 service pillars, shipment tracking lookup, global coverage map, and 4-step workflow.',
+      'Comprehensive B2B logistics case study featuring 6 service pillars, shipment tracking lookup, global coverage map, and 4-step workflow.',
     imageUrl:
       '/assets/aistudio/Portfolio_8b_Logistics_website_by_VICTORIA_AKINPELU_Wix_32d12888.jpg',
     companionImageUrl:
       '/assets/aistudio/Portfolio_8_Logistics_website_by_VICTORIA_AKINPELU_Wix_9a3aa576.jpg',
     companionLabel: '4-Screen Showcase',
-    highlight: 'Enterprise B2B UX',
+    highlight: 'B2B Case Study',
     services: 'Wix Corporate Layout, Tracking Search, Industry Verticals, Insights Blog',
     overview:
       'Full-length enterprise layout presenting freight forwarding, warehousing, customs clearance, and real-time tracking in one cohesive flow.',
     details:
-      'Combines partner brand trust logos, regional network metrics, testimonials, and dual quote/contact CTAs.',
+      'Combines partner brand trust sections, regional network metrics, and dual quote/contact CTAs.',
     liveDomainLabel: 'velocitylogistics.io/home',
   },
 ];
 
 export const FEATURED_CASE_STUDY: PortfolioProject = SHOWCASE_PROJECTS[5];
 
-export const TESTIMONIALS: TestimonialItem[] = [
+export const DELIVERY_STANDARDS: DeliveryStandardItem[] = [
   {
-    id: 'test-01',
-    name: 'Amara Okafor',
-    initials: 'AO',
-    role: 'Founder, Glowora Beauty',
-    platform: 'Shopify',
-    quote:
-      'Our online beauty store went from a cluttered template to a crisp, mobile-ready storefront that customers actually trust at checkout. Orders started flowing the very week we launched.',
-    rating: 5,
+    id: 'std-01',
+    tag: '01 · Communication Speed',
+    badge: '< 24h Response',
+    title: 'Fast, Direct Async Updates',
+    description:
+      'Whether building directly for a founder or working quietly inside an agency Slack/WhatsApp channel, you get clear milestone updates and zero radio silence from kick-off to launch.',
+    initials: 'CS',
+    footerTitle: 'Clear Milestone Check-Ins',
+    footerSubtitle: 'Direct WhatsApp, email & Loom walkthroughs',
   },
   {
-    id: 'test-02',
-    name: 'Daniel Brooks',
-    initials: 'DB',
-    role: 'Managing Director, Velocity Logistics',
-    platform: 'Wix',
-    quote:
-      'Clear communication from discovery to launch. Our new Wix website organizes all our freight services cleanly and the quote form brings in qualified B2B leads every week.',
-    rating: 5,
+    id: 'std-02',
+    tag: '02 · Figma-to-Live Craft',
+    badge: 'Pixel-Accurate',
+    title: 'Design-Fidelity Execution',
+    description:
+      'Your typography hierarchy, spacing tokens, hover states, and responsive breakpoints are translated faithfully from Figma or brand guidelines—never squeezed into rigid stock layouts.',
+    initials: 'FL',
+    footerTitle: 'Responsive Across Breakpoints',
+    footerSubtitle: 'Desktop, tablet & mobile layouts tuned cleanly',
   },
   {
-    id: 'test-03',
-    name: 'Claire Bennett',
-    initials: 'CB',
-    role: 'Principal, Architex & Co.',
-    platform: 'WordPress',
-    quote:
-      'We needed a fast WordPress portfolio that showed our residential work properly on phones and desktops. The layout, speed, and post-launch walkthrough exceeded expectations.',
-    rating: 5,
+    id: 'std-03',
+    tag: '03 · Technical Delivery',
+    badge: 'Launch-Ready QA',
+    title: 'Speed, Forms & Clean Handoff',
+    description:
+      'Every project ships with compressed imagery, tested forms and checkout/booking paths, clean on-page SEO tags, and a simple handover guide so clients can manage content effortlessly.',
+    initials: 'QA',
+    footerTitle: 'Production QA Checklist',
+    footerSubtitle: 'Speed-checked, NDA-friendly & easy to edit',
   },
 ];
 
@@ -889,30 +930,36 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'faq-01',
     question: 'How long does a typical website project take?',
     answer:
-      'Most custom service websites on Wix, Squarespace, or WordPress take 1 to 2 weeks from discovery to launch. Larger Shopify e-commerce stores with extensive product catalogs typically take 2 to 3 weeks depending on content readiness.',
+      'Most custom service websites on Wix, Squarespace, or WordPress take 1 to 2 weeks from discovery to launch. Larger Shopify e-commerce stores with extensive product catalogs typically take 2 to 3 weeks, while focused PPC landing pages for agencies ship in 48–72 hours.',
   },
   {
     id: 'faq-02',
+    question: 'Do you offer white-label web development for agencies?',
+    answer:
+      'Yes. I work behind the scenes under NDA for branding studios, paid ads agencies, and SEO teams—building directly from your Figma designs or brand guidelines across Shopify, WordPress, Wix Studio, and Squarespace.',
+  },
+  {
+    id: 'faq-03',
     question: 'How do I choose between Wix, Squarespace, Shopify, and WordPress?',
     answer:
       'On our free discovery call, I match your business model to the right platform: Shopify is best for dedicated product e-commerce, Squarespace excels for clean brand and portfolio storytelling, Wix & Wix Studio shine for flexible layouts and bookings, and WordPress works best for content-heavy sites, searchable listings, and deep SEO control.',
   },
   {
-    id: 'faq-03',
+    id: 'faq-04',
     question: 'Will my website look great and load fast on mobile phones?',
     answer:
       'Yes. Every website is designed mobile-first and tested across smartphone, tablet, and desktop breakpoints before launch, with compressed imagery and clean navigation built for smooth loading.',
   },
   {
-    id: 'faq-04',
+    id: 'faq-05',
     question: 'Do you provide post-launch support and training?',
     answer:
       'Absolutely. After launch, you receive a clear handover walkthrough showing how to edit text, swap images, or add products yourself—plus dedicated post-launch support for questions or future updates.',
   },
   {
-    id: 'faq-05',
+    id: 'faq-06',
     question: 'What do you need from me to get started?',
     answer:
-      'Just click "Book a Free Call" or message me on WhatsApp or Email with a brief summary of your business and goals. We will review examples, confirm the best platform, and map out your timeline.',
+      'Just click "Book a Free Call" or message me on WhatsApp or Email with your goals—or send over your Figma file or agency brief. We will review scope, confirm the best platform, and map out your timeline.',
   },
 ];

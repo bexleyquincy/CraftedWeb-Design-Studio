@@ -25,6 +25,10 @@ const PLATFORM_OPTIONS = [
   { value: 'Squarespace', label: 'Squarespace' },
   { value: 'Shopify E-Commerce', label: 'Shopify E-Commerce' },
   { value: 'WordPress', label: 'WordPress' },
+  {
+    value: 'White-Label Agency Partnership',
+    label: 'White-Label Agency Partnership / Rate Card',
+  },
   { value: 'Website Redesign', label: 'Website Redesign / Revamp' },
   { value: 'Not Sure / Need Advice', label: 'Not Sure — Need Recommendation' },
 ];
@@ -52,6 +56,9 @@ function normalizePlatformValue(raw?: string): string {
   if (lower.includes('squarespace')) return 'Squarespace';
   if (lower.includes('shopify')) return 'Shopify E-Commerce';
   if (lower.includes('wordpress')) return 'WordPress';
+  if (lower.includes('agency') || lower.includes('white-label')) {
+    return 'White-Label Agency Partnership';
+  }
   if (lower.includes('redesign')) return 'Website Redesign';
   return '';
 }

@@ -248,7 +248,7 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
                 </p>
               </div>
               <div className="text-xs text-slate-500 font-medium">
-                Showing {filteredShowcases.length} Client Showcases
+                Showing {filteredShowcases.length} UI &amp; Build Case Studies
               </div>
             </div>
 

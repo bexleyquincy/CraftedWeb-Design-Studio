@@ -16,12 +16,12 @@ import {
   Zap,
 } from 'lucide-react';
 import {
+  DELIVERY_STANDARDS,
   FAQ_ITEMS,
   PortfolioProject,
   SERVICES,
   SHOWCASE_PROJECTS,
   SITE_CONFIG,
-  TESTIMONIALS,
 } from '../data/portfolioData';
 
 interface HomePageProps {
@@ -103,6 +103,11 @@ export const HomePage: React.FC<HomePageProps> = ({
               <p className="text-base sm:text-lg text-[#AAB7CC] leading-relaxed max-w-xl">
                 {home.heroSubtitle}
               </p>
+
+              <div className="inline-flex items-start sm:items-center gap-2.5 px-4 py-2.5 rounded-xl bg-[#152033]/95 border border-blue-500/25 text-xs sm:text-[13px] font-medium text-slate-200 leading-snug max-w-xl shadow-sm">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0 mt-1 sm:mt-0 shadow-[0_0_8px_rgba(52,211,153,0.7)]" />
+                <span>{home.heroAvailabilityLine}</span>
+              </div>
 
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <button
@@ -289,9 +294,9 @@ export const HomePage: React.FC<HomePageProps> = ({
                       {service.description}
                     </p>
                     <ul className="space-y-1.5 pt-3 border-t border-slate-100 text-xs text-slate-500">
-                      {service.deliverables.slice(0, 3).map((item) => (
-                        <li key={item} className="flex items-center gap-2">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+                      {service.deliverables.map((item) => (
+                        <li key={item} className="flex items-start gap-2">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-blue-600 shrink-0 mt-0.5" />
                           <span>{item}</span>
                         </li>
                       ))}
@@ -504,7 +509,65 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      {/* Testimonials Section */}
+      {/* For Agencies & Creative Studios Section */}
+      <section className="py-20 bg-[#10192B] border-b border-[#202E43]/60">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
+            <span className="inline-block px-3 py-1 rounded-full bg-blue-600/15 text-blue-400 text-xs font-bold uppercase tracking-wider border border-blue-500/20">
+              {home.agencyEyebrow}
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold font-heading text-white tracking-tight">
+              {home.agencyHeading}
+            </h2>
+            <p className="text-sm sm:text-base text-[#AAB7CC] leading-relaxed">
+              {home.agencySubtitle}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {home.agencyCards.map((card, idx) => {
+              const agencyIcons = [Zap, Layers, TrendingUp];
+              const IconComp = agencyIcons[idx % agencyIcons.length];
+              return (
+                <div
+                  key={card.id}
+                  className="p-7 rounded-2xl bg-[#152033] border border-[#202E43] hover:border-blue-500/50 shadow-lg transition-all flex flex-col justify-between space-y-5"
+                >
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="w-11 h-11 rounded-xl bg-blue-600/20 text-blue-400 flex items-center justify-center shrink-0">
+                        <IconComp className="w-5 h-5" />
+                      </div>
+                      <span className="px-2.5 py-0.5 rounded-full bg-blue-600/15 border border-blue-500/25 text-[10px] font-bold uppercase tracking-wider text-blue-300">
+                        {card.badge}
+                      </span>
+                    </div>
+                    <h3 className="font-heading font-bold text-lg text-white">
+                      {card.title}
+                    </h3>
+                    <p className="text-sm text-[#AAB7CC] leading-relaxed">
+                      {card.description}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="text-center mt-12">
+            <button
+              type="button"
+              onClick={() => onOpenContact('White-Label Agency Partnership')}
+              className="px-8 py-3.5 rounded-full bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm shadow-xl shadow-blue-600/25 inline-flex items-center gap-2 transition-all active:scale-95 cursor-pointer"
+            >
+              <span>{home.agencyCtaText}</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Build Standards & Client Feedback Section */}
       <section className="py-20 bg-[#0C1423] border-b border-[#202E43]/60">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-14 space-y-3">
@@ -521,24 +584,25 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {TESTIMONIALS.map((item) => (
+            {DELIVERY_STANDARDS.map((item) => (
               <div
                 key={item.id}
                 className="p-7 rounded-2xl bg-[#152033] border border-[#202E43] shadow-lg flex flex-col justify-between space-y-5"
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-1 text-amber-400">
-                      {[...Array(item.rating)].map((_, idx) => (
-                        <Star key={idx} className="w-4 h-4 fill-current" />
-                      ))}
-                    </div>
+                    <span className="text-xs font-bold font-mono text-blue-400">
+                      {item.tag}
+                    </span>
                     <span className="px-2.5 py-0.5 rounded-full bg-blue-600/15 border border-blue-500/25 text-[10px] font-bold uppercase tracking-wider text-blue-300">
-                      {item.platform}
+                      {item.badge}
                     </span>
                   </div>
-                  <p className="text-sm text-slate-200 leading-relaxed italic">
-                    &ldquo;{item.quote}&rdquo;
+                  <h3 className="font-heading font-bold text-lg text-white">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm text-[#AAB7CC] leading-relaxed">
+                    {item.description}
                   </p>
                 </div>
 
@@ -548,9 +612,9 @@ export const HomePage: React.FC<HomePageProps> = ({
                   </div>
                   <div>
                     <h4 className="font-heading font-bold text-sm text-white">
-                      {item.name}
+                      {item.footerTitle}
                     </h4>
-                    <p className="text-xs text-[#AAB7CC]">{item.role}</p>
+                    <p className="text-xs text-[#AAB7CC]">{item.footerSubtitle}</p>
                   </div>
                 </div>
               </div>
